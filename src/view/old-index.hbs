@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tarefas</title>
+</head>
+<body>
+    <h1>Tarefas de {{user.nome}}</h1>
+
+    <h2>Nova Tarefa</h2>
+    <form action="/tarefas" method="POST">
+        <input type="hidden" name="usuario" value="{{user.usuario}}">
+        <input type="text" name="titulo" placeholder="Título da tarefa" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h2>Minhas Tarefas</h2>
+    <ul>
+        {{#each tarefas}}
+        <li>
+            {{this.data.titulo}} - {{this.data.status}}
+            
+            <form action="/tarefas/{{this.data.id}}/update" method="POST" style="display: inline;">
+                <input type="hidden" name="usuario" value="{{../user.usuario}}">
+                <select name="status">
+                    <option value="CRIADA" {{#if (eq this.data.status 'CRIADA')}}selected{{/if}}>Criada</option>
+                    <option value="ANDAMENTO" {{#if (eq this.data.status 'ANDAMENTO')}}selected{{/if}}>Em Andamento</option>
+                    <option value="CONCLUIDA" {{#if (eq this.data.status 'CONCLUIDA')}}selected{{/if}}>Concluída</option>
+                </select>
+                <button type="submit">Atualizar Status</button>
+            </form>
+
+            <form action="/tarefas/{{this.data.id}}/delete" method="POST" style="display: inline;">
+                <input type="hidden" name="usuario" value="{{../user.usuario}}">
+                <button type="submit">Excluir</button>
+            </form>
+        </li>
+        {{/each}}
+    </ul>
+
+    <br>
+    <a href="/login">Sair</a>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tarefas</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2563eb;
+            display: inline-block;
+        }
+
+        .form-section {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"]:not(.delete-btn):not(.update-btn) {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        button[type="submit"]:not(.delete-btn):not(.update-btn):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .update-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .update-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4);
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: all 0.3s ease;
+            flex-wrap: wrap;
+        }
+
+        li:hover {
+            border-color: #2563eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transform: translateX(4px);
+        }
+
+        .task-info {
+            flex: 1;
+            min-width: 200px;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 12px;
+        }
+
+        .status-criada {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-andamento {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-concluida {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .logout-section {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .logout-link {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-link:hover {
+            background: #475569;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(100, 116, 139, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .header .icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 24px;
+            }
+
+            .header {
+                padding: 24px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            li {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .task-actions {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i data-lucide="clipboard-list"></i> Tarefas de {{user.nome}}</h1>
+        </div>
+        
+        <div class="content">
+            <h2><i data-lucide="bookmark-plus" class="icon"></i> Nova Tarefa</h2>
+            <div class="form-section">
+                <form action="/tarefas" method="POST">
+                    <input type="hidden" name="usuario" value="{{user.usuario}}">
+                    <input type="text" name="titulo" placeholder="Título da tarefa" required>
+                    <button type="submit">Adicionar</button>
+                </form>
+            </div>
+
+            <h2><i data-lucide="list-checks" class="icon"></i> Minhas Tarefas</h2>
+            <ul>
+                {{#each tarefas}}
+                <li>
+                    <div class="task-info">
+                        {{this.data.titulo}}
+                        <span class="status-badge status-{{this.data.status}}">
+                            {{this.data.status}}
+                        </span>
+                    </div>
+                    
+                    <div class="task-actions">
+                        <form action="/tarefas/{{this.data.id}}/update" method="POST" style="display: inline;">
+                            <input type="hidden" name="usuario" value="{{../user.usuario}}">
+                            <select name="status">
+                                <option value="CRIADA" {{#if (eq this.data.status 'CRIADA')}}selected{{/if}}>Criada</option>
+                                <option value="ANDAMENTO" {{#if (eq this.data.status 'ANDAMENTO')}}selected{{/if}}>Em Andamento</option>
+                                <option value="CONCLUIDA" {{#if (eq this.data.status 'CONCLUIDA')}}selected{{/if}}>Concluída</option>
+                            </select>
+                            <button type="submit" class="update-btn">Atualizar</button>
+                        </form>
+                        <form action="/tarefas/{{this.data.id}}/delete" method="POST" style="display: inline;">
+                            <input type="hidden" name="usuario" value="{{../user.usuario}}">
+                            <button type="submit" class="delete-btn">Excluir</button>
+                        </form>
+                    </div>
+                </li>
+                {{else}}
+                <div class="empty-state">
+                    <i data-lucide="inbox" style="width: 48px; height: 48px; margin-bottom: 16px;"></i><br>
+                    Nenhuma tarefa criada ainda. Adicione sua primeira tarefa acima!
+                </div>
+                {{/each}}
+            </ul>
+
+            <div class="logout-section">
+                <a href="/login" class="logout-link"><i data-lucide="log-out" class="icon"></i> Sair</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

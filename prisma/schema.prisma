@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Usuario {
+  id      Int      @id @default(autoincrement())
+  nome    String
+  usuario String   @unique
+  tarefas Tarefa[]
+}
+
+enum StatusTarefa {
+  CRIADA
+  ANDAMENTO
+  CONCLUIDA
+}
+
+model Tarefa {
+  id        Int          @id @default(autoincrement())
+  titulo    String
+  status    StatusTarefa
+  usuario   Usuario      @relation(fields: [usuarioID], references: [id])
+  usuarioID Int
+}
